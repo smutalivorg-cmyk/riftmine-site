@@ -11,7 +11,6 @@
   const navToggle = document.getElementById('nav-toggle');
   const navLinks = Array.from(document.querySelectorAll('.nav__link'));
   const copyButtons = Array.from(document.querySelectorAll('[data-copy-ip]'));
-  const modeTabs = Array.from(document.querySelectorAll('[data-mode-tab]'));
   const toast = document.getElementById('toast');
   const toastTitle = toast ? toast.querySelector('.toast__title') : null;
   const toastIp = toast ? toast.querySelector('.toast__ip') : null;
@@ -104,32 +103,6 @@
     }
   });
 
-  /* ---------- Режимы ---------- */
-
-  const setActiveMode = (activeTab) => {
-    modeTabs.forEach((tab) => {
-      const isActive = tab === activeTab;
-      tab.classList.toggle('is-active', isActive);
-
-      if (isActive) {
-        tab.setAttribute('aria-current', 'true');
-      } else {
-        tab.removeAttribute('aria-current');
-      }
-    });
-  };
-
-  modeTabs.forEach((tab) => {
-    tab.addEventListener('click', () => setActiveMode(tab));
-  });
-
-  if (modeTabs.length) {
-    const hashTab = modeTabs.find(
-      (tab) => tab.getAttribute('href') === window.location.hash,
-    );
-    setActiveMode(hashTab || modeTabs[0]);
-  }
-
   /* ---------- Копирование IP ---------- */
 
   const fallbackCopy = (text, button) => {
@@ -211,8 +184,14 @@
 
   const sections = navLinks
     .map((link) => {
-      const hash = link.getAttribute('href');
-      const target = hash ? document.getElementById(hash.slice(1)) : null;
+      const href = link.getAttribute('href') || '';
+      const hashIndex = href.indexOf('#');
+
+      if (hashIndex === -1) return null;
+
+      const id = href.slice(hashIndex + 1);
+      const target = document.getElementById(id);
+
       return target ? { link, target } : null;
     })
     .filter(Boolean);
