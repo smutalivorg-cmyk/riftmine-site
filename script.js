@@ -1,7 +1,7 @@
 /* ==========================================================================
    RiftMine — script.js
    Плавный скролл, копирование IP, уведомление, мобильное меню,
-   активный пункт навигации и состояние шапки.
+   активный пункт навигации, режимы и состояние шапки.
    ========================================================================== */
 
 (() => {
@@ -10,7 +10,8 @@
   const header = document.querySelector('.header');
   const navToggle = document.getElementById('nav-toggle');
   const navLinks = Array.from(document.querySelectorAll('.nav__link'));
-  const copyButton = document.getElementById('copy-ip');
+  const copyButtons = Array.from(document.querySelectorAll('[data-copy-ip]'));
+  const modeTabs = Array.from(document.querySelectorAll('[data-mode-tab]'));
   const toast = document.getElementById('toast');
   const toastTitle = toast ? toast.querySelector('.toast__title') : null;
   const toastIp = toast ? toast.querySelector('.toast__ip') : null;
@@ -44,7 +45,6 @@
       closeMenu();
     }
 
-    // При переходе на десктоп сбрасываем открытое мобильное меню.
     mobileLayout.addEventListener('change', (event) => {
       if (!event.matches) closeMenu();
     });
@@ -97,17 +97,42 @@
     closeMenu();
     scrollToTarget(target);
 
-    // На file:// браузер может запрещать pushState — это не критично.
     try {
       history.pushState(null, '', hash);
     } catch (error) {
-      /* молча игнорируем */
+      /* На file:// pushState может быть запрещён — это не критично. */
     }
   });
 
+  /* ---------- Режимы ---------- */
+
+  const setActiveMode = (activeTab) => {
+    modeTabs.forEach((tab) => {
+      const isActive = tab === activeTab;
+      tab.classList.toggle('is-active', isActive);
+
+      if (isActive) {
+        tab.setAttribute('aria-current', 'true');
+      } else {
+        tab.removeAttribute('aria-current');
+      }
+    });
+  };
+
+  modeTabs.forEach((tab) => {
+    tab.addEventListener('click', () => setActiveMode(tab));
+  });
+
+  if (modeTabs.length) {
+    const hashTab = modeTabs.find(
+      (tab) => tab.getAttribute('href') === window.location.hash,
+    );
+    setActiveMode(hashTab || modeTabs[0]);
+  }
+
   /* ---------- Копирование IP ---------- */
 
-  const fallbackCopy = (text) => {
+  const fallbackCopy = (text, button) => {
     const textarea = document.createElement('textarea');
     textarea.value = text;
     textarea.setAttribute('readonly', '');
@@ -134,14 +159,14 @@
 
     textarea.remove();
 
-    if (copyButton) {
-      copyButton.focus({ preventScroll: true });
+    if (button) {
+      button.focus({ preventScroll: true });
     }
 
     return copied;
   };
 
-  const copyText = async (text) => {
+  const copyText = async (text, button) => {
     if (navigator.clipboard && window.isSecureContext) {
       try {
         await navigator.clipboard.writeText(text);
@@ -151,7 +176,7 @@
       }
     }
 
-    return fallbackCopy(text);
+    return fallbackCopy(text, button);
   };
 
   let toastTimer = 0;
@@ -169,10 +194,10 @@
     }, 3000);
   };
 
-  if (copyButton) {
-    copyButton.addEventListener('click', async () => {
-      const ip = copyButton.dataset.ip || 'play.riftmine.ru';
-      const copied = await copyText(ip);
+  copyButtons.forEach((button) => {
+    button.addEventListener('click', async () => {
+      const ip = button.dataset.ip || 'play.riftmine.fun';
+      const copied = await copyText(ip, button);
 
       if (copied) {
         showToast('IP скопирован!', ip);
@@ -180,7 +205,7 @@
         showToast('Скопируй IP вручную', ip);
       }
     });
-  }
+  });
 
   /* ---------- Шапка и активный пункт меню ---------- */
 
@@ -195,16 +220,17 @@
   const setActiveLink = () => {
     if (!sections.length) return;
 
-    const threshold = (header ? header.offsetHeight : 0) + 120;
-    let current = sections[0];
+    const threshold = (header ? header.offsetHeight : 0) + 180;
+    let current = null;
 
     sections.forEach((item) => {
-      if (item.target.getBoundingClientRect().top <= threshold) {
+      const rect = item.target.getBoundingClientRect();
+
+      if (rect.top <= threshold && rect.bottom > threshold) {
         current = item;
       }
     });
 
-    // В самом низу страницы подсвечиваем последний пункт.
     if (
       window.innerHeight + window.scrollY >=
       document.documentElement.scrollHeight - 2
@@ -213,7 +239,7 @@
     }
 
     sections.forEach(({ link }) => {
-      const isActive = link === current.link;
+      const isActive = Boolean(current) && link === current.link;
 
       link.classList.toggle('is-active', isActive);
 
