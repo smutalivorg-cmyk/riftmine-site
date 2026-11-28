@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080a0f">
+  <meta name="description" content="Кланы RiftMine: объединяйся с игроками, развивай базу, казну и территории.">
+  <title>Кланы — RiftMine</title>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Кланы — RiftMine">
+  <meta property="og:description" content="Объединяйся с игроками, развивай клан и захватывай территории.">
+  <meta property="og:url" content="https://riftmine-site.netlify.app/clans">
+  <meta property="og:image" content="https://riftmine-site.netlify.app/assets/hero-bg.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080a0f'/%3E%3Cpath d='M16 3l10 7v12l-10 7L6 22V10z' fill='%23a259ff'/%3E%3Cpath d='M16 10l5 3.5v7L16 24l-5-3.5v-7z' fill='%23ff7a1a'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Oswald:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <script src="clans.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="RiftMine — на главную">RIFT<span>MINE</span></a>
+
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Открыть меню">
+      <nav class="nav" id="primary-nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html#rules">Правила</a></li>
+        </ul>
+        <a class="btn btn--discord nav__discord" href="https://discord.gg/dM2SK8jmCp" target="_blank" rel="noopener noreferrer">Discord</a>
+      </nav>
+
+      <label class="burger" for="nav-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="portal-hero" aria-labelledby="clans-title">
+      <div class="portal-hero__bg" aria-hidden="true"></div>
+      <div class="container portal-hero__inner">
+        <a class="back-link" href="index.html"><span aria-hidden="true">←</span> На главную</a>
+        <p class="section-head__eyebrow">Социум разлома</p>
+        <h1 class="portal-hero__title" id="clans-title">КЛАНЫ</h1>
+        <p class="portal-hero__lead">Один в поле не воин. Объединяйся с игроками, развивай общую базу и казну, захватывай территории и защищай своё.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="clans-about-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-head__eyebrow">Что это даёт</p>
+          <h2 class="section-head__title" id="clans-about-title">БОЛЬШЕ, ЧЕМ <span>КОМАНДА</span></h2>
+          <p class="section-head__subtitle">Клан — это общий дом, общая казна и общая ответственность. Вместе проще строить, торговать и выживать.</p>
+        </div>
+
+        <div class="clans-info">
+          <article class="clan-info-card">
+            <span class="clan-info-card__num">01</span>
+            <h3>Общая база</h3>
+            <p>Стройте укрепления, фермы и склады вместе. База клана — это тыл, куда можно вернуться после вылазки.</p>
+          </article>
+          <article class="clan-info-card">
+            <span class="clan-info-card__num">02</span>
+            <h3>Казна</h3>
+            <p>Игроки пополняют общую казну, а клан тратит её на развитие, территории и подготовку к войнам.</p>
+          </article>
+          <article class="clan-info-card">
+            <span class="clan-info-card__num">03</span>
+            <h3>Территории</h3>
+            <p>Занимайте чанки, расширяйте влияние и защищайте земли. Каждый участок — это ресурсы и ответственность.</p>
+          </article>
+          <article class="clan-info-card">
+            <span class="clan-info-card__num">04</span>
+            <h3>Войны и союзы</h3>
+            <p>Договаривайтесь, воюйте и заключайте альянсы. История клана пишется не логами, а поступками.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section clans-section" aria-labelledby="clans-list-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-head__eyebrow">Живые данные</p>
+          <h2 class="section-head__title" id="clans-list-title">КЛАНЫ <span>СЕРВЕРА</span></h2>
+          <p class="section-head__subtitle">Список кланов, владельцы, игроки, казна и занятые чанки. Данные будут обновляться с игрового сервера.</p>
+        </div>
+
+        <div class="clans-toolbar">
+          <span class="clans-badge" id="clans-badge">Загрузка</span>
+          <span class="clans-updated" id="clans-updated">Подключаемся...</span>
+        </div>
+
+        <div class="clans-grid" id="clans-grid" aria-live="polite" aria-busy="true">
+          <p class="clans-loading">Загружаем кланы...</p>
+        </div>
+
+        <p class="clans-note" id="clans-note" hidden>Пока здесь демонстрационные данные. Реальные кланы появятся после подключения игрового сервера.</p>
+
+        <noscript>
+          <p class="clans-note">Для отображения кланов включите JavaScript.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Начало игры">
+      <div class="container">
+        <div class="portal-cta">
+          <div class="portal-cta__text">
+            <p class="section-head__eyebrow">Вход в разлом</p>
+            <h2>СОБЕРИ СВОЙ КЛАН</h2>
+            <p>Скопируй IP и заходи в игру. Сервер работает 24/7.</p>
+          </div>
+          <div class="portal-cta__actions">
+            <button class="btn btn--orange" type="button" data-copy-ip data-ip="play.riftmine.fun" aria-label="Скопировать IP play.riftmine.fun">
+              Скопировать IP
+            </button>
+            <a class="btn btn--discord" href="https://discord.gg/dM2SK8jmCp" target="_blank" rel="noopener noreferrer">Discord</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="logo" href="index.html" aria-label="RiftMine — на главную">RIFT<span>MINE</span></a>
+        <p>Minecraft-сервер с клановыми битвами, ивентами и атмосферой настоящего фэнтези.</p>
+      </div>
+
+      <nav class="footer__col" aria-label="Навигация в подвале">
+        <h3>Навигация</h3>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="news.html">Новости</a></li>
+          <li><a href="index.html#rules">Правила</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <h3>Сервер</h3>
+        <ul>
+          <li><a href="our-modes.html">Наши режимы</a></li>
+          <li><a href="clans.html">Кланы</a></li>
+          <li><a href="events.html">Ивенты</a></li>
+          <li><a href="about.html">О сервере</a></li>
+          <li class="footer__ip-label">IP: <span class="footer__ip">play.riftmine.fun</span></li>
+          <li><a href="https://discord.gg/dM2SK8jmCp" target="_blank" rel="noopener noreferrer">Discord-сервер</a></li>
+          <li>Версия 1.21.x</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© 2026 RiftMine. Все права защищены.</p>
+      <p>Не является официальным продуктом Mojang AB. Minecraft — торговая марка Mojang AB.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m4.5 12.5 5 5 10-11"/>
+      </svg>
+    </span>
+    <div class="toast__body">
+      <p class="toast__title">IP скопирован!</p>
+      <p class="toast__ip">play.riftmine.fun</p>
+    </div>
+  </div>
+</body>
+</html>

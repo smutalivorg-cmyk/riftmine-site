@@ -33,7 +33,6 @@
       <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Открыть меню">
       <nav class="nav" id="primary-nav" aria-label="Основная навигация">
         <ul class="nav__list">
-          <li><a class="nav__link" href="#news">Новости</a></li>
           <li><a class="nav__link" href="#rules">Правила</a></li>
         </ul>
         <a class="btn btn--discord nav__discord" href="https://discord.gg/dM2SK8jmCp" target="_blank" rel="noopener noreferrer">Discord</a>
@@ -61,7 +60,11 @@
       </div>
 
       <div class="container hero__inner">
-        <p class="hero__kicker">RIFT<span>MINE</span></p>
+        <div class="hero__top">
+          <p class="hero__kicker">RIFT<span>MINE</span></p>
+          <a class="hero__news btn btn--ghost" href="news.html">Новости <span aria-hidden="true">→</span></a>
+        </div>
+
         <h1 class="hero__title" id="hero-title">
           <span>ТВОЁ НОВОЕ</span>
           <span class="hero__title-accent">ВЫЖИВАНИЕ</span>
@@ -82,62 +85,12 @@
       <nav class="modes" aria-label="Переходы в разделы сервера">
         <div class="container modes__inner">
           <a class="mode-tab is-active" href="modes.html">Все режимы</a>
-          <a class="mode-tab" href="modes.html#mode-survival">Выживание</a>
-          <a class="mode-tab" href="modes.html#mode-clans">Кланы</a>
-          <a class="mode-tab" href="modes.html#mode-events">Ивенты</a>
+          <a class="mode-tab" href="our-modes.html">Наши режимы</a>
+          <a class="mode-tab" href="clans.html">Кланы</a>
+          <a class="mode-tab" href="events.html">Ивенты</a>
           <a class="mode-tab" href="about.html">О сервере</a>
         </div>
       </nav>
-    </section>
-
-    <section class="news section" id="news" aria-labelledby="news-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-head__eyebrow">Лента разлома</p>
-          <h2 class="section-head__title" id="news-title">НОВОСТИ</h2>
-          <p class="section-head__subtitle">Обновления, ивенты и всё, что происходит на сервере.</p>
-        </div>
-
-        <div class="news__grid">
-          <article class="news-card">
-            <div class="news-card__media news-card__media--portal">
-              <span class="news-card__tag">Обновление</span>
-            </div>
-            <div class="news-card__body">
-              <time class="news-card__date" datetime="2026-11-24">24 ноября 2026</time>
-              <h3 class="news-card__title">Сезон IV: разлом расширяется</h3>
-              <p class="news-card__text">Новые земли, переработанные данжи и первые клановые территории. Мир стал больше — заходи проверять.</p>
-            </div>
-          </article>
-
-          <article class="news-card">
-            <div class="news-card__media news-card__media--event">
-              <span class="news-card__tag">Ивент</span>
-            </div>
-            <div class="news-card__body">
-              <time class="news-card__date" datetime="2026-11-18">18 ноября 2026</time>
-              <h3 class="news-card__title">Ночь Драконов: большой ивент</h3>
-              <p class="news-card__text">Собирай отряд, готовь снаряжение и приходи за наградами. Один дракон — и всего одна ночь.</p>
-            </div>
-          </article>
-
-          <article class="news-card">
-            <div class="news-card__media news-card__media--clans">
-              <span class="news-card__tag">Кланы</span>
-            </div>
-            <div class="news-card__body">
-              <time class="news-card__date" datetime="2026-11-09">9 ноября 2026</time>
-              <h3 class="news-card__title">Итоги первых клановых войн</h3>
-              <p class="news-card__text">Первый месяц захватов позади: карта поделена, альянсы заключены. Кто удержит земли до конца сезона?</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="news__more">
-          <!-- Позже здесь можно поставить ссылку на отдельную страницу новостей -->
-          <a class="btn btn--ghost" href="#news">Все новости <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
     </section>
 
     <section class="rules section" id="rules" aria-labelledby="rules-title">
@@ -198,8 +151,7 @@
         <h3>Навигация</h3>
         <ul>
           <li><a href="index.html">Главная</a></li>
-          <li><a href="#news">Новости</a></li>
-          <li><a href="about.html">О сервере</a></li>
+          <li><a href="news.html">Новости</a></li>
           <li><a href="#rules">Правила</a></li>
         </ul>
       </nav>
@@ -207,6 +159,10 @@
       <div class="footer__col">
         <h3>Сервер</h3>
         <ul>
+          <li><a href="our-modes.html">Наши режимы</a></li>
+          <li><a href="clans.html">Кланы</a></li>
+          <li><a href="events.html">Ивенты</a></li>
+          <li><a href="about.html">О сервере</a></li>
           <li class="footer__ip-label">IP: <span class="footer__ip">play.riftmine.fun</span></li>
           <li><a href="https://discord.gg/dM2SK8jmCp" target="_blank" rel="noopener noreferrer">Discord-сервер</a></li>
           <li>Версия 1.21.x</li>
