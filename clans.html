@@ -22,7 +22,7 @@
 
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
-  <script src="clans.js" defer></script>
+  <script src="api.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -55,6 +55,29 @@
         <p class="section-head__eyebrow">Социум разлома</p>
         <h1 class="portal-hero__title" id="clans-title">КЛАНЫ</h1>
         <p class="portal-hero__lead">Один в поле не воин. Объединяйся с игроками, развивай общую базу и казну, захватывай территории и защищай своё.</p>
+      </div>
+    </section>
+
+    <section class="section clans-section" aria-labelledby="clans-list-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-head__eyebrow">Живые данные</p>
+          <h2 class="section-head__title" id="clans-list-title">КЛАНЫ <span>СЕРВЕРА</span></h2>
+          <p class="section-head__subtitle">Список кланов, владельцы, игроки, казна и занятые чанки. Данные обновляются с игрового сервера.</p>
+        </div>
+
+        <div class="clans-toolbar">
+          <span class="clans-badge" id="clans-badge">Загрузка</span>
+          <span class="clans-updated" id="clans-updated">Подключаемся...</span>
+        </div>
+
+        <div class="clans-grid" id="clans-grid" aria-live="polite" aria-busy="true">
+          <p class="clans-loading">Загружаем кланы...</p>
+        </div>
+
+        <noscript>
+          <p class="clans-note">Для отображения кланов включите JavaScript.</p>
+        </noscript>
       </div>
     </section>
 
@@ -91,31 +114,6 @@
       </div>
     </section>
 
-    <section class="section clans-section" aria-labelledby="clans-list-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-head__eyebrow">Живые данные</p>
-          <h2 class="section-head__title" id="clans-list-title">КЛАНЫ <span>СЕРВЕРА</span></h2>
-          <p class="section-head__subtitle">Список кланов, владельцы, игроки, казна и занятые чанки. Данные будут обновляться с игрового сервера.</p>
-        </div>
-
-        <div class="clans-toolbar">
-          <span class="clans-badge" id="clans-badge">Загрузка</span>
-          <span class="clans-updated" id="clans-updated">Подключаемся...</span>
-        </div>
-
-        <div class="clans-grid" id="clans-grid" aria-live="polite" aria-busy="true">
-          <p class="clans-loading">Загружаем кланы...</p>
-        </div>
-
-        <p class="clans-note" id="clans-note" hidden>Пока здесь демонстрационные данные. Реальные кланы появятся после подключения игрового сервера.</p>
-
-        <noscript>
-          <p class="clans-note">Для отображения кланов включите JavaScript.</p>
-        </noscript>
-      </div>
-    </section>
-
     <section class="section" aria-label="Начало игры">
       <div class="container">
         <div class="portal-cta">
@@ -125,7 +123,7 @@
             <p>Скопируй IP и заходи в игру. Сервер работает 24/7.</p>
           </div>
           <div class="portal-cta__actions">
-            <button class="btn btn--orange" type="button" data-copy-ip data-ip="play.riftmine.fun" aria-label="Скопировать IP play.riftmine.fun">
+            <button class="btn btn--orange" type="button" data-copy-ip data-ip="riftmini.mcsh.gg" aria-label="Скопировать IP riftmini.mcsh.gg">
               Скопировать IP
             </button>
             <a class="btn btn--discord" href="https://discord.gg/dM2SK8jmCp" target="_blank" rel="noopener noreferrer">Discord</a>
@@ -158,7 +156,7 @@
           <li><a href="clans.html">Кланы</a></li>
           <li><a href="events.html">Ивенты</a></li>
           <li><a href="about.html">О сервере</a></li>
-          <li class="footer__ip-label">IP: <span class="footer__ip">play.riftmine.fun</span></li>
+          <li class="footer__ip-label">IP: <span class="footer__ip">riftmini.mcsh.gg</span></li>
           <li><a href="https://discord.gg/dM2SK8jmCp" target="_blank" rel="noopener noreferrer">Discord-сервер</a></li>
           <li>Версия 1.21.x</li>
         </ul>
@@ -179,7 +177,7 @@
     </span>
     <div class="toast__body">
       <p class="toast__title">IP скопирован!</p>
-      <p class="toast__ip">play.riftmine.fun</p>
+      <p class="toast__ip">riftmini.mcsh.gg</p>
     </div>
   </div>
 </body>

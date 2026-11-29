@@ -2471,3 +2471,21 @@ img {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- 16. Данные RiftAPI ---------- */
+.news-list {
+  display: grid;
+  gap: 22px;
+}
+
+.news-article__title,
+.news-article__body,
+.empty-state__title,
+.empty-state__text,
+.clan-card__name {
+  overflow-wrap: anywhere;
+}
+
+.news-article__body p {
+  white-space: pre-line;
+}

@@ -169,7 +169,7 @@
 
   copyButtons.forEach((button) => {
     button.addEventListener('click', async () => {
-      const ip = button.dataset.ip || 'play.riftmine.fun';
+      const ip = button.dataset.ip || 'riftmini.mcsh.gg';
       const copied = await copyText(ip, button);
 
       if (copied) {

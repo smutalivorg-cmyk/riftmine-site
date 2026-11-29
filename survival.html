@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080a0f">
+  <meta name="description" content="Выживание на RiftMine: уютные базы, кланы, скупщик и виноделие. Заходи и строй свой дом.">
+  <title>О мире Выживания — RiftMine</title>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="О мире Выживания — RiftMine">
+  <meta property="og:description" content="Выживание на RiftMine: уютные базы, кланы, скупщик и виноделие. Заходи и строй свой дом.">
+  <meta property="og:url" content="https://riftmine-site.netlify.app/survival">
+  <meta property="og:image" content="https://riftmine-site.netlify.app/assets/hero-bg.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080a0f'/%3E%3Cpath d='M16 3l10 7v12l-10 7L6 22V10z' fill='%23a259ff'/%3E%3Cpath d='M16 10l5 3.5v7L16 24l-5-3.5v-7z' fill='%23ff7a1a'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Oswald:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="RiftMine — на главную">RIFT<span>MINE</span></a>
+
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Открыть меню">
+      <nav class="nav" id="primary-nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html#rules">Правила</a></li>
+        </ul>
+        <a class="btn btn--discord nav__discord" href="https://discord.gg/dM2SK8jmCp" target="_blank" rel="noopener noreferrer">Discord</a>
+      </nav>
+
+      <label class="burger" for="nav-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="portal-hero" aria-labelledby="page-title">
+      <div class="portal-hero__bg" aria-hidden="true"></div>
+      <div class="container portal-hero__inner">
+        <a class="back-link" href="our-modes.html"><span aria-hidden="true">←</span> К режимам</a>
+        <p class="section-head__eyebrow">Твой дом в разломе</p>
+        <h1 class="portal-hero__title" id="page-title">О МИРЕ <span>ВЫЖИВАНИЯ</span></h1>
+        <p class="portal-hero__lead">Здесь первый костёр превращается в деревню, деревня — в крепость, а случайные соседи — в твой клан. Заходи и займи своё место, пока лучшие долины свободны.</p>
+        <div class="hero__actions">
+          <button class="btn btn--orange" type="button" data-copy-ip data-ip="riftmini.mcsh.gg" aria-label="Начать играть: скопировать IP riftmini.mcsh.gg">Начать играть</button>
+          <a class="btn btn--ghost" href="our-modes.html">Назад</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="page-features-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-head__eyebrow">Что тебя ждёт</p>
+          <h2 class="section-head__title" id="page-features-title">ЖИВИ, СТРОЙ, <span>БОГАТЕЙ</span></h2>
+          <p class="section-head__subtitle">Мир, в который хочется вернуться вечером: тёплый свет в окнах, свои люди рядом и дело, которое растёт вместе с тобой.</p>
+        </div>
+
+        <div class="clans-info">
+          <article class="clan-info-card">
+            <span class="clan-info-card__num">01</span>
+            <h3>Атмосфера</h3>
+            <p>Тихие рассветы над фермой, факелы вдоль дорог и замки на горизонте. Строй в своём ритме и смотри, как мир вокруг оживает.</p>
+          </article>
+          <article class="clan-info-card">
+            <span class="clan-info-card__num">02</span>
+            <h3>Кланы</h3>
+            <p>Собери своих или найди новую семью. Общая казна, общая земля и победы, о которых будут говорить в чате.</p>
+          </article>
+          <article class="clan-info-card">
+            <span class="clan-info-card__num">03</span>
+            <h3>Скупщик</h3>
+            <p>Нарубил, вырастил, добыл — неси скупщику и превращай труд в монеты. Каждая вылазка приближает тебя к большой цели.</p>
+          </article>
+          <article class="clan-info-card">
+            <span class="clan-info-card__num">04</span>
+            <h3>Виноделие</h3>
+            <p>Вырасти урожай, освой ремесло и создай напиток, которым будет гордиться твоя таверна. Для тех, кто любит дело со вкусом.</p>
+          </article>
+        </div>
+
+        <div class="portal-cta">
+          <div class="portal-cta__text">
+            <p class="section-head__eyebrow">Вход в разлом</p>
+            <h2>ТВОЯ ИСТОРИЯ НАЧИНАЕТСЯ</h2>
+            <p>Нажми «Начать играть», вставь адрес в Minecraft и заходи. Тебя уже ждут.</p>
+          </div>
+          <div class="portal-cta__actions">
+            <button class="btn btn--orange" type="button" data-copy-ip data-ip="riftmini.mcsh.gg" aria-label="Начать играть: скопировать IP riftmini.mcsh.gg">Начать играть</button>
+            <a class="btn btn--ghost" href="our-modes.html">Назад</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="logo" href="index.html" aria-label="RiftMine — на главную">RIFT<span>MINE</span></a>
+        <p>Minecraft-сервер с клановыми битвами, ивентами и атмосферой настоящего фэнтези.</p>
+      </div>
+
+      <nav class="footer__col" aria-label="Навигация в подвале">
+        <h3>Навигация</h3>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="news.html">Новости</a></li>
+          <li><a href="index.html#rules">Правила</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <h3>Сервер</h3>
+        <ul>
+          <li><a href="our-modes.html">Наши режимы</a></li>
+          <li><a href="clans.html">Кланы</a></li>
+          <li><a href="events.html">Ивенты</a></li>
+          <li><a href="about.html">О сервере</a></li>
+          <li class="footer__ip-label">IP: <span class="footer__ip">riftmini.mcsh.gg</span></li>
+          <li><a href="https://discord.gg/dM2SK8jmCp" target="_blank" rel="noopener noreferrer">Discord-сервер</a></li>
+          <li>Версия 1.21.x</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© 2026 RiftMine. Все права защищены.</p>
+      <p>Не является официальным продуктом Mojang AB. Minecraft — торговая марка Mojang AB.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m4.5 12.5 5 5 10-11"/>
+      </svg>
+    </span>
+    <div class="toast__body">
+      <p class="toast__title">IP скопирован!</p>
+      <p class="toast__ip">riftmini.mcsh.gg</p>
+    </div>
+  </div>
+</body>
+</html>
