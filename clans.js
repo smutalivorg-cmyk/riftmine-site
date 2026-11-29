@@ -1,9 +1,4 @@
-/* ==========================================================================
-   RiftMine — clans.js
-   Отображение кланов сервера из data/clans.json.
-   Пока сервер не подключён, используется демо-набор.
-   ========================================================================== */
-
+/* RiftMine — clans.js: список кланов из RiftAPI (игровой сервер). */
 (() => {
   'use strict';
 
@@ -12,152 +7,69 @@
 
   const badge = document.getElementById('clans-badge');
   const updated = document.getElementById('clans-updated');
-  const note = document.getElementById('clans-note');
+  const numberFormat = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
 
-  const FALLBACK_DATA = {
-    demo: true,
-    updatedAt: '2026-11-28T10:00:00+07:00',
-    clans: [
-      {
-        name: 'Rift Lords',
-        tag: 'RIFT',
-        owner: 'Steve',
-        members: 14,
-        treasury: 125000,
-        chunks: 64,
-      },
-      {
-        name: 'Ember Court',
-        tag: 'EMBER',
-        owner: 'Alex',
-        members: 9,
-        treasury: 87000,
-        chunks: 41,
-      },
-      {
-        name: 'Void Pact',
-        tag: 'VOID',
-        owner: 'Herobrine',
-        members: 7,
-        treasury: 54000,
-        chunks: 28,
-      },
-    ],
+  const el = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
   };
 
-  const numberFormat = new Intl.NumberFormat('ru-RU');
+  const clanCard = (clan) => {
+    const card = el('article', 'clan-card');
+    const head = el('div', 'clan-card__head');
+    const identity = el('div', 'clan-card__identity');
+    identity.append(el('h3', 'clan-card__name', clan.name));
+    if (clan.tag) identity.append(el('span', 'clan-card__tag', `[${clan.tag}]`));
+    const owner = el('div', 'clan-card__owner');
+    owner.append(
+      el('span', 'clan-card__owner-label', 'Владелец'),
+      el('span', 'clan-card__owner-name', clan.owner || '—'),
+    );
+    head.append(identity, owner);
 
-  const escapeHtml = (value) =>
-    String(value)
-      .replaceAll('&', '&amp;')
-      .replaceAll('<', '&lt;')
-      .replaceAll('>', '&gt;')
-      .replaceAll('"', '&quot;')
-      .replaceAll("'", '&#39;');
+    const stats = el('dl', 'clan-card__stats');
+    [['Игроки', clan.members], ['Казна', clan.treasury], ['Чанки', clan.chunks]]
+      .forEach(([label, value]) => {
+        const stat = el('div', 'clan-card__stat');
+        stat.append(el('dt', '', label), el('dd', '', numberFormat.format(Number(value) || 0)));
+        stats.append(stat);
+      });
 
-  const toNumber = (value) => {
-    const number = Number(value);
-    return Number.isFinite(number) ? number : 0;
-  };
-
-  const formatDate = (value) => {
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return '';
-
-    return new Intl.DateTimeFormat('ru-RU', {
-      day: 'numeric',
-      month: 'long',
-      hour: '2-digit',
-      minute: '2-digit',
-    }).format(date);
-  };
-
-  const clanTemplate = (clan) => {
-    const name = escapeHtml(clan.name || 'Без названия');
-    const tag = clan.tag ? `[${escapeHtml(clan.tag)}]` : '';
-    const owner = escapeHtml(clan.owner || '—');
-    const members = numberFormat.format(toNumber(clan.members));
-    const treasury = numberFormat.format(toNumber(clan.treasury));
-    const chunks = numberFormat.format(toNumber(clan.chunks));
-
-    return `
-      <article class="clan-card">
-        <div class="clan-card__head">
-          <div class="clan-card__identity">
-            <h3 class="clan-card__name">${name}</h3>
-            ${tag ? `<span class="clan-card__tag">${tag}</span>` : ''}
-          </div>
-          <div class="clan-card__owner">
-            <span class="clan-card__owner-label">Владелец</span>
-            <span class="clan-card__owner-name">${owner}</span>
-          </div>
-        </div>
-
-        <dl class="clan-card__stats">
-          <div class="clan-card__stat">
-            <dt>Игроки</dt>
-            <dd>${members}</dd>
-          </div>
-          <div class="clan-card__stat">
-            <dt>Казна</dt>
-            <dd>${treasury}</dd>
-          </div>
-          <div class="clan-card__stat">
-            <dt>Чанки</dt>
-            <dd>${chunks}</dd>
-          </div>
-        </dl>
-      </article>
-    `;
-  };
-
-  const render = (data) => {
-    const clans = Array.isArray(data.clans) ? data.clans : [];
-
-    grid.setAttribute('aria-busy', 'false');
-
-    if (!clans.length) {
-      grid.innerHTML = `
-        <div class="clans-empty">
-          <h3>Кланов пока нет</h3>
-          <p>Стань первым, кто соберёт команду и займёт своё место в разломе.</p>
-        </div>
-      `;
-    } else {
-      grid.innerHTML = clans.map(clanTemplate).join('');
-    }
-
-    if (badge) {
-      badge.textContent = data.demo ? 'Демо-данные' : 'Данные с сервера';
-      badge.classList.toggle('is-demo', Boolean(data.demo));
-    }
-
-    if (updated) {
-      const date = formatDate(data.updatedAt);
-      updated.textContent = date
-        ? `Обновлено: ${date}${data.demo ? ' · демо' : ''}`
-        : 'Обновлено недавно';
-    }
-
-    if (note) {
-      note.hidden = !data.demo;
-    }
+    card.append(head, stats);
+    return card;
   };
 
   const load = async () => {
     try {
-      const response = await fetch(`data/clans.json?v=${Date.now()}`, {
-        cache: 'no-store',
-      });
-
+      // Netlify проксирует /api/* на игровой сервер (netlify.toml).
+      const response = await fetch('/api/clans', { cache: 'no-store', signal: AbortSignal.timeout(10000) });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
       const data = await response.json();
-      render(data);
+      if (!Array.isArray(data.clans)) throw new Error('Неверный ответ');
+
+      if (data.clans.length) {
+        grid.replaceChildren(...data.clans.map(clanCard));
+      } else {
+        const empty = el('div', 'clans-empty');
+        empty.append(el('h3', '', 'Кланов пока нет'), el('p', '', 'Стань первым, кто соберёт команду.'));
+        grid.replaceChildren(empty);
+      }
+      badge.textContent = 'Данные с сервера';
+      badge.classList.remove('is-demo');
+      updated.textContent = `Обновлено: ${new Date(data.updatedAt).toLocaleString('ru-RU')}`;
     } catch (error) {
-      // При открытии через file:// fetch может быть запрещён — показываем демо.
-      render(FALLBACK_DATA);
+      console.error('RiftAPI /api/clans:', error);
+      badge.textContent = 'Нет связи';
+      badge.classList.add('is-demo');
+      updated.textContent = 'Сервер временно недоступен';
+      if (!grid.querySelector('.clan-card')) {
+        grid.replaceChildren(el('p', 'clans-loading', 'Не удалось загрузить кланы. Попробуйте позже.'));
+      }
     }
+    grid.setAttribute('aria-busy', 'false');
+    window.setTimeout(load, 30000);
   };
 
   load();

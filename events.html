@@ -22,7 +22,7 @@
 
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
-  <script src="api.js" defer></script>
+  <script type="module" src="events.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -71,12 +71,14 @@
           </span>
           <p class="section-head__eyebrow" id="event-eyebrow">Активный ивент</p>
           <h2 class="empty-state__title" id="events-empty-title">ЗАГРУЖАЕМ ИВЕНТ</h2>
-          <p class="empty-state__text" id="event-text">Подключаемся к серверу...</p>
+          <p class="empty-state__text" id="event-text">Загружаем...</p>
+          <p class="empty-state__text" id="event-time" hidden></p>
           <div class="empty-state__actions">
             <a class="btn btn--orange" href="news.html">Перейти к новостям</a>
             <a class="btn btn--discord" href="https://discord.gg/dM2SK8jmCp" target="_blank" rel="noopener noreferrer">Discord</a>
           </div>
         </div>
+        <div class="news-list" id="events-more" style="margin-top: 22px"></div>
       </div>
     </section>
 
