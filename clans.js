@@ -10,7 +10,6 @@ const badge = document.getElementById('clans-badge');
 const updated = document.getElementById('clans-updated');
 const numberFormat = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
 
-// Инициализация Firebase (использует твой firebase-config.js)
 const db = getFirestore(initializeApp(firebaseConfig));
 
 const el = (tag, className, text) => {
@@ -47,6 +46,7 @@ const clanCard = (clan) => {
 
 const load = async () => {
   try {
+    // Читаем документ clans/current из Firestore
     const docRef = doc(db, 'clans', 'current');
     const docSnap = await getDoc(docRef);
 
@@ -54,7 +54,6 @@ const load = async () => {
       throw new Error('Документ clans/current не найден. Сервер еще не отправил данные.');
     }
 
-    // Сервер отправляет JSON-строку в поле rawJson
     const rawJson = docSnap.data().rawJson;
     if (!rawJson) throw new Error('Нет поля rawJson в документе');
 
@@ -75,11 +74,10 @@ const load = async () => {
 
   } catch (error) {
     console.error('Ошибка загрузки кланов:', error);
-    badge.textContent = 'Нет связи';
+    badge.textContent = 'Ошибка';
     badge.classList.add('is-demo');
-    updated.textContent = 'Данные обновляются...';
+    updated.textContent = 'Сервер временно недоступен';
     
-    // Если данных еще нет, не затираем старые карточки
     if (!grid.querySelector('.clan-card')) {
       grid.replaceChildren(el('p', 'clans-loading', 'Не удалось загрузить кланы. Попробуйте позже.'));
     }
