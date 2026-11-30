@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080a0f">
+  <meta name="description" content="Режимы RiftMine: выживание, кланы, ивенты и анархия. Выбери свой путь в разломе.">
+  <title>Все режимы — RiftMine</title>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Все режимы — RiftMine">
+  <meta property="og:description" content="Выживание, кланы, ивенты и анархия. Выбери свой путь в разломе.">
+  <meta property="og:url" content="https://riftmine-site.netlify.app/modes.html">
+  <meta property="og:image" content="https://riftmine-site.netlify.app/assets/hero-bg.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080a0f'/%3E%3Cpath d='M16 3l10 7v12l-10 7L6 22V10z' fill='%23a259ff'/%3E%3Cpath d='M16 10l5 3.5v7L16 24l-5-3.5v-7z' fill='%23ff7a1a'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Oswald:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="RiftMine — на главную">RIFT<span>MINE</span></a>
+
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Открыть меню">
+      <nav class="nav" id="primary-nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html#rules">Правила</a></li>
+        </ul>
+        <a class="btn btn--discord nav__discord" href="https://discord.gg/dM2SK8jmCp" target="_blank" rel="noopener noreferrer">Discord</a>
+      </nav>
+
+      <label class="burger" for="nav-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="portal-hero" aria-labelledby="modes-title">
+      <div class="portal-hero__bg" aria-hidden="true"></div>
+      <div class="container portal-hero__inner">
+        <a class="back-link" href="index.html"><span aria-hidden="true">←</span> На главную</a>
+        <p class="section-head__eyebrow">Портал режимов</p>
+        <h1 class="portal-hero__title" id="modes-title">ВСЕ <span>РЕЖИМЫ</span></h1>
+        <p class="portal-hero__lead">Четыре пути, один мир. Строй и торгуй, собирай клан, ходи на ивенты — или забери всё силой.</p>
+      </div>
+    </section>
+
+    <section class="features section" aria-labelledby="modes-list-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-head__eyebrow">Выбери свой путь</p>
+          <h2 class="section-head__title" id="modes-list-title">РЕЖИМЫ <span>СЕРВЕРА</span></h2>
+          <p class="section-head__subtitle">Подробности и механики каждого режима будем наполнять дальше — здесь уже есть основа.</p>
+        </div>
+
+        <div class="features__grid modes-grid">
+          <article class="feature-card" id="mode-survival">
+            <span class="feature-card__index">01</span>
+            <span class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3c.6 3 2.3 4.3 3.4 6a6.2 6.2 0 0 1 1.1 3.6 5.5 5.5 0 0 1-11 0c0-2 .9-3.5 2.2-5 .1 1.6.8 2.6 1.6 3 .5-2.3.5-4.7.7-7.6Z"/>
+                <path d="M12 13c1.4 1 2 1.9 2 3a2 2 0 0 1-4 0c0-1.1.6-2 2-3Z"/>
+              </svg>
+            </span>
+            <span class="feature-card__tag">PvE · Базы · Экономика</span>
+            <h3 class="feature-card__title">Выживание</h3>
+            <p class="feature-card__text">Ламповый мир с фермами, торговлей и уютными базами. Здесь можно просто жить — и строить то, что останется.</p>
+            <ul class="feature-card__list">
+              <li>Мирные территории и фермы</li>
+              <li>Своя экономика и торговля</li>
+              <li>Клановые базы и альянсы</li>
+            </ul>
+          </article>
+
+          <article class="feature-card" id="mode-clans">
+            <span class="feature-card__index">02</span>
+            <span class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l7.5 2.8v4.7c0 4.4-3.2 8.3-7.5 10-4.3-1.7-7.5-5.6-7.5-10V5.8L12 3Z"/>
+                <path d="m12 8.2 1.2 2.4 2.6.4-1.9 1.9.4 2.6-2.3-1.2-2.3 1.2.4-2.6-1.9-1.9 2.6-.4L12 8.2Z"/>
+              </svg>
+            </span>
+            <span class="feature-card__tag">Кланы · Войны · Территории</span>
+            <h3 class="feature-card__title">Кланы</h3>
+            <p class="feature-card__text">Собирай команду, захватывай земли и заключай альянсы. Клан — это твоя семья в разломе.</p>
+            <ul class="feature-card__list">
+              <li>Создание клана и общая база</li>
+              <li>Захват и удержание территорий</li>
+              <li>Клановые войны и союзы</li>
+            </ul>
+          </article>
+
+          <article class="feature-card" id="mode-events">
+            <span class="feature-card__index">03</span>
+            <span class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 4h8v4.5A4 4 0 0 1 12 12.5 4 4 0 0 1 8 8.5V4Z"/>
+                <path d="M8 5.5H5V7a3 3 0 0 0 3 3"/>
+                <path d="M16 5.5h3V7a3 3 0 0 1-3 3"/>
+                <path d="M12 12.5V16"/>
+                <path d="M8.5 20h7"/>
+                <path d="M10 16h4v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-2Z"/>
+              </svg>
+            </span>
+            <span class="feature-card__tag">Ивенты · Боссы · Награды</span>
+            <h3 class="feature-card__title">Ивенты</h3>
+            <p class="feature-card__text">Каждую неделю — новые испытания: арены, гонки, походы на боссов и щедрые награды.</p>
+            <ul class="feature-card__list">
+              <li>Арены и PvP-турниры</li>
+              <li>Походы на боссов</li>
+              <li>Сезонные награды</li>
+            </ul>
+          </article>
+
+          <article class="feature-card" id="mode-anarchy">
+            <span class="feature-card__index">04</span>
+            <span class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a7 7 0 0 0-7 7c0 2.3 1.1 4.1 3 5.2V19a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-3.8c1.9-1.1 3-2.9 3-5.2a7 7 0 0 0-7-7Z"/>
+                <circle cx="9" cy="10.5" r="1.2"/>
+                <circle cx="15" cy="10.5" r="1.2"/>
+                <path d="M10.5 21v-2.5"/>
+                <path d="M13.5 21v-2.5"/>
+                <path d="M10 15.5h4"/>
+              </svg>
+            </span>
+            <span class="feature-card__tag">PvP · Без границ</span>
+            <h3 class="feature-card__title">Анархия</h3>
+            <p class="feature-card__text">Отдельный мир без правил и границ. Здесь выживает сильнейший — и хитрейший.</p>
+            <ul class="feature-card__list">
+              <li>Мир без правил</li>
+              <li>PvP без границ</li>
+              <li>Полная свобода и риск</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="portal-cta">
+          <div class="portal-cta__text">
+            <p class="section-head__eyebrow">Вход в разлом</p>
+            <h2>ГОТОВ НАЧАТЬ?</h2>
+            <p>Скопируй IP и заходи в игру. Сервер работает 24/7.</p>
+          </div>
+          <div class="portal-cta__actions">
+            <button class="btn btn--orange" type="button" data-copy-ip data-ip="riftmini.mcsh.gg" aria-label="Скопировать IP riftmini.mcsh.gg">
+              Скопировать IP
+            </button>
+            <a class="btn btn--discord" href="https://discord.gg/dM2SK8jmCp" target="_blank" rel="noopener noreferrer">Discord</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="logo" href="index.html" aria-label="RiftMine — на главную">RIFT<span>MINE</span></a>
+        <p>Minecraft-сервер с клановыми битвами, ивентами и атмосферой настоящего фэнтези.</p>
+      </div>
+
+      <nav class="footer__col" aria-label="Навигация в подвале">
+        <h3>Навигация</h3>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="news.html">Новости</a></li>
+          <li><a href="index.html#rules">Правила</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <h3>Сервер</h3>
+        <ul>
+          <li><a href="our-modes.html">Наши режимы</a></li>
+          <li><a href="clans.html">Кланы</a></li>
+          <li><a href="events.html">Ивенты</a></li>
+          <li><a href="about.html">О сервере</a></li>
+          <li class="footer__ip-label">IP: <span class="footer__ip">riftmini.mcsh.gg</span></li>
+          <li><a href="https://discord.gg/dM2SK8jmCp" target="_blank" rel="noopener noreferrer">Discord-сервер</a></li>
+          <li>Версия 1.21.x</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© 2026 RiftMine. Все права защищены.</p>
+      <p>Не является официальным продуктом Mojang AB. Minecraft — торговая марка Mojang AB.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m4.5 12.5 5 5 10-11"/>
+      </svg>
+    </span>
+    <div class="toast__body">
+      <p class="toast__title">IP скопирован!</p>
+      <p class="toast__ip">riftmini.mcsh.gg</p>
+    </div>
+  </div>
+</body>
+</html>
