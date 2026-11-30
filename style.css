@@ -1624,15 +1624,13 @@ img {
 
 .hero__news {
   flex: none;
-  padding: 10px 16px;
+  padding: 10px 20px;
   font-size: 0.68rem;
   letter-spacing: 0.06em;
-  background: rgba(8, 10, 14, 0.48);
-  border-color: rgba(255, 255, 255, 0.16);
 }
 
 .hero__news span {
-  color: var(--orange);
+  color: #fff;
 }
 
 .news-article {
@@ -2470,4 +2468,22 @@ img {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ---------- 16. Данные RiftAPI ---------- */
+.news-list {
+  display: grid;
+  gap: 22px;
+}
+
+.news-article__title,
+.news-article__body,
+.empty-state__title,
+.empty-state__text,
+.clan-card__name {
+  overflow-wrap: anywhere;
+}
+
+.news-article__body p {
+  white-space: pre-line;
 }
