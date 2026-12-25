@@ -1,0 +1,73 @@
+/* RiftMine — 3D staff showcase (дополнение к style.css) */
+.hero { position: relative; }
+.hero__inner { width: min(45vw, 620px); margin-left: max(32px, calc((100vw - var(--container)) / 2)); margin-right: auto; }
+.staff-showcase {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--header-h) + 2.5vh);
+  right: max(2.5vw, calc((100vw - var(--container)) / 2));
+  width: min(52vw, 790px);
+  height: min(75vh, 690px);
+  min-height: 470px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+.staff-showcase__topline {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:0 3.5% 10px;
+  color:rgba(238,231,215,.64); font:500 10px/1.2 'IBM Plex Mono',monospace;
+  letter-spacing:.18em;
+}
+.staff-showcase__canvas-wrap { position:relative; flex:1; min-height:0; }
+#staff-scene { position:relative; z-index:1; display:block; width:100%; height:100%; outline:none; }
+.staff-showcase__glow {
+  position:absolute; z-index:0; left:15%; right:15%; bottom:7%; height:27%;
+  background:radial-gradient(ellipse,rgba(162,89,255,.23),rgba(255,122,26,.09) 42%,transparent 72%);
+  filter:blur(20px);
+}
+.staff-showcase__names {
+  display:grid; grid-template-columns:1fr 1fr; gap:0;
+  border-top:1px solid rgba(238,231,215,.2);
+  border-bottom:1px solid rgba(238,231,215,.12);
+  background:linear-gradient(90deg,rgba(8,10,15,.88),rgba(8,10,15,.5));
+}
+.staff-person { padding:12px 20px 13px; display:flex; flex-direction:column; gap:4px; }
+.staff-person--owner { text-align:left; border-right:1px solid rgba(238,231,215,.17); }
+.staff-person--admin { text-align:right; }
+.staff-person__role { color:var(--ember); font:500 9px 'IBM Plex Mono',monospace; letter-spacing:.17em; }
+.staff-person strong { color:var(--bone); font:500 clamp(17px,2vw,25px)/1.1 'Oswald',sans-serif; letter-spacing:.035em; }
+.staff-showcase__hint { padding-top:9px; text-align:center; color:rgba(238,231,215,.42); font:400 8px 'IBM Plex Mono',monospace; letter-spacing:.2em; }
+.staff-showcase__hint span { color:var(--ember); padding:0 7px; }
+@media (min-width:1500px) {
+  .staff-showcase { right:max(4vw,calc((100vw - var(--container))/2)); width:min(50vw,850px); }
+}
+@media (max-width:1050px) {
+  .staff-showcase { right:1.5vw; width:52vw; opacity:.96; }
+  .hero__inner { width:43vw; margin-left:32px; }
+  .hero__lead { max-width:390px; }
+}
+@media (max-width:760px) {
+  .hero { min-height:100svh; }
+  .hero__inner { width:calc(100% - 40px); margin-inline:20px; padding-top:clamp(34px,6vh,60px); padding-bottom:0; justify-content:flex-start; }
+  .hero__title { max-width:100%; font-size:clamp(2.7rem,11vw,5rem); }
+  .hero__lead { max-width:520px; }
+  .staff-showcase {
+    position:relative; top:auto; right:auto; width:min(100%,620px);
+    height:clamp(300px,62vw,430px); min-height:300px;
+    margin: -5px auto 16px; flex:none;
+  }
+  .staff-showcase__topline { padding-inline:5%; }
+  .staff-person { padding:9px 12px 10px; }
+  .staff-showcase__hint { display:none; }
+  .modes { margin-top:auto; }
+}
+@media (max-width:420px) {
+  .staff-showcase { height:290px; min-height:290px; margin-top:0; }
+  .staff-person strong { font-size:17px; }
+  .staff-person__role { font-size:8px; }
+  .hero__actions { gap:9px; }
+  .hero__ip { padding:13px 12px; font-size:.75rem; }
+}
+@media (prefers-reduced-motion: reduce) { .staff-showcase * { animation:none!important; } }
